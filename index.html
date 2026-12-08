@@ -20,7 +20,7 @@
       --color-royal-blue-glow: rgba(37, 99, 235, 0.3);
       
       --color-orange: #F97316;
-      --color-orange-hover: #EA580C;
+      --color-orange-hover: #0e0c0a;
       --color-orange-light: rgba(249, 115, 22, 0.08);
       --color-orange-glow: rgba(249, 115, 22, 0.3);
 
@@ -327,52 +327,6 @@
     }
 
 
-    /* FLOATING DEMO ROLE SWITCHER PILL (Subtle Bottom Left for Demo Testing) */
-    .demo-role-pill-floating {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 999;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: #94A3B8;
-      border-radius: var(--radius-full);
-      padding: 4px 6px 4px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 11.5px;
-    }
-
-    .demo-role-btn {
-      background: transparent;
-      color: #94A3B8;
-      border: none;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-family: var(--font-family);
-      cursor: pointer;
-      transition: var(--transition-fast);
-    }
-    .demo-role-btn:hover {
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .demo-role-btn.active {
-      background: #2563EB;
-      color: #FFFFFF;
-      font-weight: 500;
-    }
-    .demo-role-btn.demo-admin.active {
-      background: #7C3AED;
-      color: #FFFFFF;
-      font-weight: 500;
-    }
-
     @media (max-width: 1024px) {
       .hero-section, .detail-container, .news-layout, .featured-news-card { grid-template-columns: 1fr; }
       .quick-access-grid, .masonry-grid, .project-grid, .dash-stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -383,7 +337,6 @@
       .quick-access-grid, .masonry-grid, .project-grid, .dash-stats-grid { grid-template-columns: 1fr; }
       .hero-title { font-size: 38px; }
       .footer-grid { grid-template-columns: 1fr; }
-      .demo-role-pill-floating { bottom: 12px; left: 12px; padding: 4px 10px; }
     }
     button svg, button i, a svg, a i, .btn svg, .btn i {
       pointer-events: none;
@@ -397,17 +350,6 @@
     <div class="blob blob-blue-1"></div>
     <div class="blob blob-orange-1"></div>
     <div class="blob blob-blue-2"></div>
-  </div>
-
-  <!-- FLOATING DEMO ROLE SWITCHER PILL (For Web Demo Testing) -->
-  <div class="demo-role-pill-floating">
-    <span style="font-weight: 700; color: #F97316; display: flex; align-items: center; gap: 4px;">
-      <i data-lucide="sparkles" style="width: 13px;"></i> Demo Roles:
-    </span>
-    <button class="demo-role-btn active" id="dr-visitor" onclick="setRole('Visitor')">👤 บุคคลทั่วไป (Default)</button>
-    <button class="demo-role-btn" id="dr-student" onclick="setRole('Student')">👨‍🎓 นักเรียน</button>
-    <button class="demo-role-btn" id="dr-teacher" onclick="setRole('Teacher')">👩‍🏫 อาจารย์</button>
-    <button class="demo-role-btn demo-admin" id="dr-admin" onclick="setRole('Admin')">🔐 แอดมิน</button>
   </div>
 
   <!-- MAIN VIEWPORT CONTAINER -->
@@ -916,9 +858,13 @@
             <p style="font-size: 13px; color: var(--color-slate-500); margin-top: 4px;">เข้าสู่ระบบด้วย Gmail หรืออีเมลสถาบันผ่านระบบ Supabase Auth</p>
           </div>
 
+          <p id="emailConfirmationNotice" role="status" hidden style="font-size: 13px; color: var(--color-slate-500);">
+            หากได้รับอีเมลยืนยัน ให้กดลิงก์ในอีเมลก่อนเข้าสู่ระบบ หากยังไม่พบอีเมล ให้ตรวจโฟลเดอร์สแปม
+          </p>
+
           <form onsubmit="event.preventDefault(); loginUserWithSupabase();" style="display: flex; flex-direction: column; gap: 14px;">
             <div class="input-group">
-              <label class="input-label" for="loginEmailInput">อีเมล / Gmail / รหัสนักศึกษา</label>
+              <label class="input-label" for="loginEmailInput">อีเมล</label>
               <input id="loginEmailInput" type="email" class="input-field" placeholder="เช่น user@gmail.com หรือ 67010xxx@kmitl.ac.th" required autocomplete="email">
             </div>
 
@@ -932,16 +878,6 @@
                 <button type="button" onclick="togglePassVisibility('loginPassInput', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; color: var(--color-slate-400); display: flex; align-items: center;">
                   <i data-lucide="eye" style="width: 16px;"></i>
                 </button>
-              </div>
-            </div>
-
-            <!-- Email Role Preset Helpers -->
-            <div class="preset-pill-group" style="background: rgba(241, 245, 249, 0.6); padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid rgba(226, 232, 240, 0.8);">
-              <span style="font-size: 11px; color: var(--color-slate-500); width: 100%; font-weight: 600; margin-bottom: 4px; display: block;">⚡ ตัวเลือกบัญชีทดสอบด่วน (1-Click Demo):</span>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                <button type="button" class="preset-pill" onclick="setEmailPreset('student@kosen.kmitl.ac.th', 'kosen123456')">👨‍🎓 นักเรียน (Student)</button>
-                <button type="button" class="preset-pill" onclick="setEmailPreset('teacher@kosen.kmitl.ac.th', 'kosen123456')">👩‍🏫 อาจารย์ (Teacher)</button>
-                <button type="button" class="preset-pill" style="background: #F5F3FF; color: #7C3AED; border-color: #EDE9FE;" onclick="setEmailPreset('admin@kosen.kmitl.ac.th', 'admin123456')">🔐 แอดมิน (Admin)</button>
               </div>
             </div>
 
@@ -968,7 +904,7 @@
           <div class="auth-header">
             <img src="7.png" alt="KOSEN-KMITL Logo" style="height: 44px; width: auto; margin: 0 auto 10px auto; display: block; object-fit: contain; border-radius: var(--radius-md);">
             <h2>สมัครสมาชิก KOSEN-KMITL</h2>
-            <p style="font-size: 13.5px; color: var(--color-slate-500); margin-top: 4px;">สร้างบัญชีผู้ใช้งานเพื่อเผยแพร่ผลงานและเชื่อมต่อฐานข้อมูล Supabase</p>
+            <p style="font-size: 13.5px; color: var(--color-slate-500); margin-top: 4px;">สมัครด้วยอีเมลที่คุณเปิดได้ แล้วกดลิงก์ยืนยันในอีเมลก่อนเข้าใช้งาน</p>
           </div>
 
           <form onsubmit="event.preventDefault(); registerNewUser();" style="display: flex; flex-direction: column; gap: 14px;">
@@ -1458,12 +1394,13 @@
         });
       }
     } catch(e) {
-      console.warn('Supabase init failed, running in resilient standalone mode:', e);
+      console.warn('Supabase init failed:', e);
     }
 
     let currentSupabaseUser = null;
     let currentUserId = null;
-    let isDemoSession = false;
+    let registrationInProgress = false;
+    let profileLoadVersion = 0;
 
     // KMITL Email Parser (e.g. 67991021@kmitl.ac.th -> Generation & Department)
     const parseEmailInfo = (email) => {
@@ -1477,9 +1414,13 @@
       return { generation, department };
     };
 
+    function hasVerifiedEmail(user) {
+      return Boolean(user?.email && user.email_confirmed_at);
+    }
+
     async function loadProfile(sessionUser) {
-      if (!sessionUser) {
-        if (isDemoSession) return;
+      const loadVersion = ++profileLoadVersion;
+      if (!hasVerifiedEmail(sessionUser)) {
         currentSupabaseUser = null;
         currentUserId = null;
         setRole('Visitor');
@@ -1489,7 +1430,8 @@
       currentSupabaseUser = sessionUser;
 
       let fullName = sessionUser.user_metadata?.full_name || sessionUser.email?.split('@')[0] || 'ผู้ใช้งาน KOSEN';
-      let userRole = sessionUser.user_metadata?.role || 'Student';
+      const signupRole = sessionUser.user_metadata?.role;
+      let userRole = ['student', 'teacher', 'visitor'].includes(signupRole) ? signupRole : 'Student';
       let userDept = sessionUser.user_metadata?.department || 'วิศวกรรมคอมพิวเตอร์';
       let userGen = sessionUser.user_metadata?.generation || '';
 
@@ -1503,16 +1445,29 @@
             .from('profiles')
             .select('full_name, role, department, generation, avatar_url')
             .eq('id', sessionUser.id)
-            .single();
+            .maybeSingle();
+          if (loadVersion !== profileLoadVersion) return;
+          if (!error && !data) {
+            const { error: createError } = await supabaseClient.from('profiles').upsert({
+              id: sessionUser.id,
+              full_name: fullName,
+              role: userRole.toLowerCase(),
+              department: userDept,
+              generation: userGen
+            }, { onConflict: 'id', ignoreDuplicates: true });
+            if (createError) console.warn('Profile creation failed:', createError);
+          }
           if (!error && data) {
             if (data.full_name) fullName = data.full_name;
             if (data.role) userRole = data.role;
             if (data.department) userDept = data.department;
             if (data.generation) userGen = data.generation;
-            if (data.avatar_url) changeUserAvatar(data.avatar_url, false);
+            if (loadVersion === profileLoadVersion && data.avatar_url) changeUserAvatar(data.avatar_url, false);
           }
         } catch(e) { console.warn('Profile fetch note:', e); }
       }
+
+      if (loadVersion !== profileLoadVersion) return;
 
       if (document.getElementById('profileNameInput')) document.getElementById('profileNameInput').value = fullName;
       if (document.getElementById('profileEmailDisplay')) document.getElementById('profileEmailDisplay').value = sessionUser.email;
@@ -1689,11 +1644,14 @@
       try { setRole('Visitor'); } catch(e) { console.error('setRole error:', e); }
       if (supabaseClient) {
         try {
-          supabaseClient.auth.getSession()
-            .then(res => loadProfile(res?.data?.session?.user))
-            .catch(err => console.warn('Supabase session fetch bypassed:', err));
-
-          supabaseClient.auth.onAuthStateChange((_e, session) => loadProfile(session?.user));
+          supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (registrationInProgress || document.getElementById('loginSubmitBtn').disabled) return;
+            if (!['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
+            // Query the profile outside the Supabase Auth callback.
+            setTimeout(() => {
+              loadProfile(session?.user).catch(err => console.warn('Profile load failed:', err));
+            }, 0);
+          });
           fetchProjects().catch(err => console.warn('Supabase projects fetch bypassed:', err));
         } catch(err) {
           console.warn('Supabase init bypassed:', err);
@@ -2126,133 +2084,44 @@
       }
     }
 
-    function setEmailPreset(email, password = 'kosen123456') {
-      const emailEl = document.getElementById('loginEmailInput');
-      const passEl = document.getElementById('loginPassInput');
-      if (emailEl) emailEl.value = email;
-      if (passEl) passEl.value = password;
-      showToast(`⚡ เข้าสู่ระบบบัญชีตัวอย่าง: ${email}`);
-      loginUserWithSupabase(true); // Instant local demo login
-    }
-
-    async function loginUserWithSupabase(bypass = false) {
-      const emailInput = document.getElementById('loginEmailInput')?.value.trim();
-      const passInput = document.getElementById('loginPassInput')?.value;
-      const email = emailInput ? emailInput.toLowerCase() : '';
-
-      if (!email || !email.includes('@')) {
-        showToast('⚠️ กรุณากรอกอีเมล หรือ Gmail ให้ถูกต้อง');
-        return;
-      }
-      if (!passInput) {
-        showToast('⚠️ กรุณากรอกรหัสผ่าน');
-        return;
-      }
-
+    async function loginUserWithSupabase() {
+      const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassInput').value;
       const submitBtn = document.getElementById('loginSubmitBtn');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i data-lucide="loader" style="width: 16px;"></i> กำลังเข้าสู่ระบบ...';
-        if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
+      if (submitBtn.disabled || registrationInProgress) return;
+      if (!supabaseClient) {
+        showToast('⚠️ ระบบเข้าสู่ระบบไม่พร้อมใช้งาน กรุณาลองใหม่ภายหลัง');
+        return;
       }
 
-      // 1. Try Supabase Auth SignIn (Skip if 1-Click Demo bypass=true)
-      if (supabaseClient && !bypass) {
-        try {
-          // Wrapped in a 2.5-second timeout in case database is in paused/slow state
-          const loginPromise = supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: passInput
-          });
-          
-          const timeoutPromise = new Promise((_, reject) => 
-            setTimeout(() => reject(new Error('Timeout')), 2500)
-          );
-
-          const { data, error } = await Promise.race([loginPromise, timeoutPromise]);
-
-          if (!error && data?.user) {
-            currentUserId = data.user.id;
-            currentSupabaseUser = data.user;
-            await loadProfile(data.user);
-            showToast(`✅ เข้าสู่ระบบ Supabase สำเร็จ: ${data.user.email}`);
-
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = '<i data-lucide="log-in" style="width: 16px;"></i> เข้าสู่ระบบ (Sign In)';
-              if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
-            }
-
-            setTimeout(() => {
-              if (currentRole === 'Admin') navigateToPage('page-admin');
-              else navigateToPage('page-home');
-            }, 600);
-            return;
-          } else if (error) {
-            // Check if it is a credential error (Invalid login credentials, etc.)
-            const msg = error.message.toLowerCase();
-            if (error.status === 400 || error.status === 422 || msg.includes('credentials') || msg.includes('invalid')) {
-              showToast(`⚠️ เข้าสู่ระบบล้มเหลว: อีเมลหรือรหัสผ่านไม่ถูกต้อง`);
-              if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i data-lucide="log-in" style="width: 16px;"></i> เข้าสู่ระบบ (Sign In)';
-                if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
-              }
-              return; // Strict abort for wrong credentials
-            } else {
-              console.warn('Supabase Auth warning, falling back:', error.message);
-            }
-          }
-        } catch(e) {
-          if (e.message === 'Timeout') {
-            showToast('🔌 ระบบฐานข้อมูลตอบสนองช้า: กำลังสลับไปโหมดจำลอง (Local Demo)...');
-          } else {
-            console.warn('Supabase Auth exception, falling back:', e);
-          }
+      submitBtn.disabled = true;
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          const messages = {
+            email_not_confirmed: 'กรุณากดลิงก์ยืนยันในอีเมลก่อนเข้าสู่ระบบ',
+            invalid_credentials: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'
+          };
+          showToast('⚠️ ' + (messages[error.code] || 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง'));
+          return;
         }
-      }
 
-      // 2. Fallback local resolver (for instant demo accounts or when DB is paused/offline)
-      let detectedRole = 'Student';
-      let detectedName = 'นักศึกษา KOSEN-KMITL';
-      let detectedDept = 'วิศวกรรมคอมพิวเตอร์';
+        if (!hasVerifiedEmail(data?.session?.user)) {
+          await loadProfile(null);
+          await supabaseClient.auth.signOut({ scope: 'local' });
+          showToast('⚠️ กรุณายืนยันอีเมลก่อนเข้าสู่ระบบ');
+          return;
+        }
 
-      if (email.includes('admin')) {
-        detectedRole = 'Admin';
-        detectedName = 'ผู้ดูแลระบบ KOSEN';
-      } else if (email.includes('teacher') || email.includes('ajarn')) {
-        detectedRole = 'Teacher';
-        detectedName = 'อาจารย์ที่ปรึกษา KOSEN';
-      } else if (email.includes('gmail')) {
-        const username = email.split('@')[0];
-        detectedName = username.charAt(0).toUpperCase() + username.slice(1);
-        detectedRole = 'Student';
-      }
-
-      const parsed = parseEmailInfo(email);
-      if (parsed.department) detectedDept = parsed.department;
-
-      if (document.getElementById('profileNameInput')) document.getElementById('profileNameInput').value = detectedName;
-      if (document.getElementById('profileEmailDisplay')) document.getElementById('profileEmailDisplay').value = email;
-      if (document.getElementById('profileDeptDisplay')) document.getElementById('profileDeptDisplay').value = detectedDept;
-
-      isDemoSession = true;
-      currentUserId = 'demo-user-id';
-      currentSupabaseUser = { id: 'demo-user-id', email: email };
-
-      setRole(detectedRole);
-      showToast(`เข้าสู่ระบบสำเร็จ: ${email} (${detectedRole})`);
-
-      if (submitBtn) {
+        await loadProfile(data.session.user);
+        showToast('✅ เข้าสู่ระบบสำเร็จ');
+        navigateToPage(currentRole === 'Admin' ? 'page-admin' : 'page-home');
+      } catch (error) {
+        console.warn('Sign-in failed:', error);
+        showToast('⚠️ เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
+      } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i data-lucide="log-in" style="width: 16px;"></i> เข้าสู่ระบบ (Sign In)';
-        if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
       }
-
-      setTimeout(() => {
-        if (detectedRole === 'Admin') navigateToPage('page-admin');
-        else navigateToPage('page-home');
-      }, 600);
     }
 
     async function registerNewUser() {
@@ -2282,83 +2151,47 @@
       }
 
       const submitBtn = document.getElementById('regSubmitBtn');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i data-lucide="loader" style="width: 16px;"></i> กำลังลงทะเบียน...';
-        if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
+      if (submitBtn.disabled || document.getElementById('loginSubmitBtn').disabled) return;
+      if (!supabaseClient) {
+        showToast('⚠️ ระบบสมัครสมาชิกไม่พร้อมใช้งาน กรุณาลองใหม่ภายหลัง');
+        return;
       }
 
-      // 1. Real Supabase Auth SignUp
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-            options: {
-              data: {
-                full_name: fullName,
-                role: role.toLowerCase(),
-                department: department,
-                generation: generation
-              }
-            }
-          });
-
-          if (error) {
-            console.warn('Supabase signup notice:', error.message);
-            if (error.message.toLowerCase().includes('already registered')) {
-              showToast('⚠️ อีเมลนี้ถูกลงทะเบียนไว้แล้ว กรุณาเข้าสู่ระบบ');
-              if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i data-lucide="user-plus" style="width: 16px;"></i> ยืนยันการสมัครสมาชิก (Create Account)';
-                if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
-              }
-              navigateToPage('page-login');
-              return;
-            }
-          } else if (data?.user) {
-            currentUserId = data.user.id;
-            currentSupabaseUser = data.user;
-
-            try {
-              await supabaseClient.from('profiles').upsert({
-                id: data.user.id,
-                full_name: fullName,
-                role: role.toLowerCase(),
-                department: department,
-                generation: generation,
-                updated_at: new Date().toISOString()
-              });
-            } catch (profErr) {
-              console.warn('Profile sync note:', profErr);
-            }
+      submitBtn.disabled = true;
+      registrationInProgress = true;
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: fullName, role: role.toLowerCase(), department, generation }
           }
-        } catch (e) {
-          console.warn('Supabase signup exception:', e);
+        });
+        if (error) throw error;
+
+        if (data.session) {
+          await loadProfile(null);
+          const { error: signOutError } = await supabaseClient.auth.signOut({ scope: 'local' });
+          if (signOutError) throw signOutError;
+          showToast('⚠️ ระบบยืนยันอีเมลยังไม่พร้อมใช้งาน กรุณาติดต่อผู้ดูแลระบบ');
+          return;
         }
-      }
 
-      // 2. Local State Sync
-      if (document.getElementById('profileNameInput')) document.getElementById('profileNameInput').value = fullName;
-      if (document.getElementById('profileEmailDisplay')) document.getElementById('profileEmailDisplay').value = email;
-      if (document.getElementById('profileDeptDisplay')) document.getElementById('profileDeptDisplay').value = department;
-
-      setRole(role);
-      showToast(`🎉 สมัครสมาชิกและเข้าสู่ระบบสำเร็จ: คุณ ${fullName} (${role})`);
-
-      if (submitBtn) {
+        document.getElementById('loginEmailInput').value = email;
+        document.getElementById('loginPassInput').value = '';
+        submitBtn.form.reset();
+        handleRegRoleChange();
+        navigateToPage('page-login');
+        document.getElementById('emailConfirmationNotice').hidden = false;
+        showToast('📩 กรุณาตรวจกล่องอีเมลและกดลิงก์ยืนยันก่อนเข้าสู่ระบบ');
+      } catch (error) {
+        console.warn('Sign-up failed:', error);
+        showToast('⚠️ สมัครสมาชิกไม่สำเร็จ กรุณาลองอีกครั้ง');
+      } finally {
+        registrationInProgress = false;
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i data-lucide="user-plus" style="width: 16px;"></i> ยืนยันการสมัครสมาชิก (Create Account)';
-        if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e){} }
       }
-
-      setTimeout(() => {
-        if (role === 'Admin') navigateToPage('page-admin');
-        else navigateToPage('page-home');
-      }, 700);
     }
-
-
 
     // Alias for backward compatibility
     const loginAndRedirectByEmail = loginUserWithSupabase;
@@ -2706,10 +2539,6 @@
     function setRole(roleName) {
       currentRole = roleName;
       
-      document.querySelectorAll('.demo-role-btn').forEach(btn => btn.classList.remove('active'));
-      const activeDemoBtn = document.getElementById('dr-' + roleName.toLowerCase());
-      if (activeDemoBtn) activeDemoBtn.classList.add('active');
-
       const roleBadge = document.getElementById('userRoleBadge');
       const roleMap = { 'Student': 'นักเรียน', 'Visitor': '👤 บุคคลทั่วไป', 'Teacher': 'อาจารย์', 'Admin': '🔐 ผู้ดูแลระบบ' };
       roleBadge.textContent = roleMap[roleName] || roleName;
@@ -2736,7 +2565,7 @@
       if (floatPostBtn) floatPostBtn.style.display = (roleName === 'Student' || roleName === 'Admin') ? 'flex' : 'none';
 
       // Toggle Login Button vs Profile Avatar Picture
-      const isLoggedIn = (roleName !== 'Visitor');
+      const isLoggedIn = hasVerifiedEmail(currentSupabaseUser);
       const navLoginBtn = document.getElementById('navLoginBtn');
       const navProfilePill = document.getElementById('navProfilePill');
       if (navLoginBtn) navLoginBtn.style.display = isLoggedIn ? 'none' : 'inline-flex';
@@ -2778,11 +2607,6 @@
       const name = document.getElementById('profileNameInput')?.value.trim();
       const dept = document.getElementById('profileDeptDisplay')?.value.trim();
       
-      if (isDemoSession) {
-        showToast(`💾 [โหมดจำลอง] บันทึกข้อมูลของ "${name || 'ผู้ใช้งาน'}" เรียบร้อยแล้ว!`);
-        return;
-      }
-
       if (supabaseClient && currentUserId) {
         try {
           await supabaseClient.from('profiles').update({
@@ -2799,13 +2623,10 @@
     }
 
     async function logoutUser() {
-      isDemoSession = false;
       if (supabaseClient) {
         try { await supabaseClient.auth.signOut(); } catch(e) { console.warn('SignOut note:', e); }
       }
-      currentUserId = null;
-      currentSupabaseUser = null;
-      setRole('Visitor');
+      await loadProfile(null);
       showToast('🔒 ออกจากระบบเรียบร้อยแล้ว');
       navigateToPage('page-home');
     }
@@ -2871,6 +2692,9 @@
     }
 
     function navigateToPage(pageId) {
+      if (pageId === 'page-profile' && !hasVerifiedEmail(currentSupabaseUser)) {
+        pageId = 'page-login';
+      }
       if (pageId === 'page-admin' && currentRole !== 'Admin') {
         showToast('⚠️ ปฏิเสธการเข้าถึง: หน้านี้สำหรับผู้ดูแลระบบ (Admin) เท่านั้น');
         return;
